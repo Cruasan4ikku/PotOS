@@ -1,0 +1,35 @@
+name: Kernel CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-none
+
+      - name: Check formatting
+        shell: pwsh
+        run: cargo fmt --check
+
+      - name: Run host unit tests
+        shell: pwsh
+        run: cargo test --lib --target x86_64-pc-windows-msvc
+
+      - name: Install QEMU
+        shell: pwsh
+        run: choco install qemu --yes --no-progress
+
+      - name: Build and boot smoke tests
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\test-qemu.ps1
