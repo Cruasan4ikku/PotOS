@@ -1,0 +1,47 @@
+[package]
+name = "os-kernel"
+version = "0.3.0"
+edition = "2024"
+license = "GPL-2.0-only"
+
+[dependencies]
+font8x8 = { version = "=0.3.1", default-features = false, features = ["unicode"] }
+limine = "=0.5.0"
+os-abi = { path = "abi" }
+sha2 = { version = "=0.10.9", default-features = false }
+p256 = { version = "=0.13.2", default-features = false, features = ["ecdsa", "sha256"] }
+rsa = { version = "=0.9.10", default-features = false, features = ["sha2"] }
+aes-gcm = { version = "=0.10.3", default-features = false, features = ["aes", "alloc"] }
+hkdf = { version = "=0.12.4", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+x25519-dalek = { version = "=2.0.1", default-features = false, features = ["static_secrets"] }
+
+[build-dependencies]
+fontdue = { version = "=0.9.3", default-features = false, features = ["hashbrown"] }
+
+[features]
+default = []
+qemu-apic-rollback-test = []
+qemu-apic-rollback-failure-test = ["qemu-apic-rollback-test"]
+qemu-virtio-blk-test = []
+qemu-virtio-net-test = []
+host-tools = []
+
+[[bin]]
+name = "os-kernel"
+path = "src/main.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "import-doom-iwad"
+path = "src/bin/import-doom-iwad.rs"
+required-features = ["host-tools"]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1

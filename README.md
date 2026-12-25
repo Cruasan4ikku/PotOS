@@ -16,7 +16,7 @@ design decisions and the roadmap.
   handles, and persistence across reboot. FAT16 is not journaled.
 - **Networking:** VirtIO-net, bounded IPv4/UDP, ARP, DHCP, user-space UDP
   sockets, DNS A-record lookup, minimal outgoing TCP, and cleartext HTTP.
-  General-purpose networking and HTTPS are not supported.
+  General-purpose networking is not supported.
 - **Graphics and input:** a dark desktop with clickable application icons,
   multiple framed app windows with taskbar switching and title-bar dragging,
   a Start menu and taskbar, document rendering, keyboard and mouse input, live
@@ -32,7 +32,7 @@ design decisions and the roadmap.
   not a complete libc or general-purpose application environment.
 
 TLS parsing, cryptographic primitives, and handshake components exist, but the
-TLS syscalls fail closed. HTTPS is not available. Doomgeneric can run with a
+TLS syscalls fail closed, so HTTPS is not available. Doomgeneric can run with a
 user-supplied IWAD; no game data is included.
 
 ## Screenshots
@@ -44,7 +44,8 @@ user-supplied IWAD; no game data is included.
 *Files, Settings, Memory, and the command reference open together.*
 
 ![PotOS Files application](docs/screenshots/files-app.png)
-*The Files app browsing a user-provided FAT16 disk; no WAD data is included in the repository.*
+*The Files app browsing a user-provided FAT16 disk; no WAD data is included
+in the repository.*
 
 ## Shell commands
 
@@ -76,9 +77,6 @@ Network commands include
 `net resolve IP`, `net dhcp`, `net dns NAME`, `net udp listen PORT`,
 `net udp send SOURCE_PORT IPv4 DEST_PORT PAYLOAD`, and
 `net http IPv4 [PATH]`.
-
-The desktop's Terminal, Files, Editor, Settings, System, and Doom tiles are
-visible. Files, the basic text editor, and system settings are implemented.
 
 To run Doom, place a legally obtained WAD on the FAT16 disk and launch
 `run bin/hello-doom.elf`. The Windows helper can import a local IWAD:
