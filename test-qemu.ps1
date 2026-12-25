@@ -24,12 +24,25 @@ if (-not (Test-Path $qemuPath)) {
     throw 'QEMU was not found. Install QEMU or add qemu-system-x86_64.exe to PATH.'
 }
 
-$firmwareDirectory = Join-Path $env:ProgramFiles 'qemu\share'
+$qemuDirectory = Split-Path -Parent $qemuPath
+$qemuParentDirectory = Split-Path -Parent $qemuDirectory
+$firmwareDirectories = @(
+    (Join-Path $qemuDirectory 'share'),
+    (Join-Path $qemuDirectory 'share\qemu'),
+    (Join-Path $qemuParentDirectory 'share'),
+    (Join-Path $qemuParentDirectory 'share\qemu'),
+    (Join-Path $env:ProgramFiles 'qemu\share'),
+    (Join-Path $env:ProgramFiles 'qemu\share\qemu')
+) | Select-Object -Unique
+$firmwareDirectory = $firmwareDirectories | Where-Object {
+    (Test-Path -LiteralPath (Join-Path $_ 'edk2-x86_64-code.fd') -PathType Leaf) -and
+    (Test-Path -LiteralPath (Join-Path $_ 'edk2-i386-vars.fd') -PathType Leaf)
+} | Select-Object -First 1
+if (-not $firmwareDirectory) {
+    throw "QEMU UEFI firmware files were not found. Searched: $($firmwareDirectories -join '; ')"
+}
 $firmwareCodePath = Join-Path $firmwareDirectory 'edk2-x86_64-code.fd'
 $firmwareVarsTemplatePath = Join-Path $firmwareDirectory 'edk2-i386-vars.fd'
-if (-not (Test-Path $firmwareCodePath) -or -not (Test-Path $firmwareVarsTemplatePath)) {
-    throw "QEMU UEFI firmware was not found in $firmwareDirectory"
-}
 
 function Start-QemuSession {
     param(
