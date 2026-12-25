@@ -1,0 +1,7 @@
+{
+    global:
+        DYNAMIC_MAGIC;
+        dynamic_checksum;
+    local:
+        *;
+};

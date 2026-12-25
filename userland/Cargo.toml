@@ -1,0 +1,33 @@
+[package]
+name = "hello-user"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-only"
+
+[dependencies]
+os-abi = { path = "../abi" }
+
+[features]
+dynamic-link-smoke = []
+c-runtime-smoke = []
+doom-engine = []
+
+[[bin]]
+name = "hello-dynlink"
+path = "src/bin/hello-dynlink.rs"
+required-features = ["dynamic-link-smoke"]
+
+[[bin]]
+name = "hello-cruntime"
+path = "src/bin/hello-cruntime.rs"
+required-features = ["c-runtime-smoke"]
+
+[[bin]]
+name = "hello-doom"
+path = "src/bin/hello-doom.rs"
+required-features = ["doom-engine"]
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
